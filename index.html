@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OZIAS CARS SERVICES | Tout pour votre voiture au même endroit</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary-dark: #1E3A8A;
+            --primary-light: #3B82F6;
+            --accent: #E5E7EB;
+            --text-dark: #1F2937;
+            --text-light: #F9FAFB;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+        
+        .navbar {
+            transition: all 0.3s ease;
+        }
+        
+        .navbar.scrolled {
+            background-color: rgba(30, 58, 138, 0.95);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(30, 58, 138, 0.8), rgba(30, 58, 138, 0.6)), url('https://images.unsplash.com/photo-1494972308805-463bc619d34e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+            height: 90vh;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .product-card:hover {
+            transform: scale(1.03);
+        }
+        
+        .testimonial-card:hover {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        
+        .mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        
+        .mobile-menu.open {
+            max-height: 500px;
+        }
+        
+        @media (max-width: 768px) {
+            .hero {
+                height: 70vh;
+            }
+            
+            .hero-content {
+                padding: 0 1rem;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="navbar fixed w-full z-50 bg-blue-900 text-white">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <!-- Logo Placeholder - Replace with your actual logo -->
+            <div class="flex items-center">
+                <div class="bg-white p-2 rounded-lg mr-2">
+                    <div class="w-10 h-10 bg-blue-600 flex items-center justify-center text-white font-bold text-xl">OCS</div>
+                </div>
+                <span class="font-bold text-xl">OZIAS CARS SERVICES</span>
+            </div>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex space-x-6">
+                <a href="#home" class="hover:text-blue-200 transition">Accueil</a>
+                <a href="#car-wash" class="hover:text-blue-200 transition">SKM Wash Cars</a>
+                <a href="#shop" class="hover:text-blue-200 transition">Magasin Auto</a>
+                <a href="#mechanical" class="hover:text-blue-200 transition">Services Mécaniques</a>
+                <a href="#import" class="hover:text-blue-200 transition">Importation de Voitures</a>
+                <a href="#contact" class="hover:text-blue-200 transition">Contact</a>
+            </div>
+            
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-button" class="md:hidden focus:outline-none">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="mobile-menu md:hidden bg-blue-800">
+            <div class="container mx-auto px-4 py-2 flex flex-col space-y-3">
+                <a href="#home" class="py-2 hover:text-blue-200 transition">Accueil</a>
+                <a href="#car-wash" class="py-2 hover:text-blue-200 transition">SKM Wash Cars</a>
+                <a href="#shop" class="py-2 hover:text-blue-200 transition">Magasin Auto</a>
+                <a href="#mechanical" class="py-2 hover:text-blue-200 transition">Services Mécaniques</a>
+                <a href="#import" class="py-2 hover:text-blue-200 transition">Importation de Voitures</a>
+                <a href="#contact" class="py-2 hover:text-blue-200 transition">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero flex items-center justify-center text-white pt-20">
+        <div class="container mx-auto px-4 text-center hero-content">
+            <h1 class="text-4xl md:text-6xl font-bold mb-4">OZIAS CARS SERVICES</h1>
+            <p class="text-xl md:text-2xl mb-8">Tout pour votre voiture au même endroit</p>
+            
+            <div class="flex flex-col md:flex-row justify-center gap-4">
+                <a href="#car-wash" class="bg-white text-blue-900 px-6 py-3 rounded-lg font-semibold hover:bg-blue-100 transition transform hover:scale-105">
+                    <i class="fas fa-car mr-2"></i>Laver ma voiture
+                </a>
+                <a href="#shop" class="bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition transform hover:scale-105">
+                    <i class="fas fa-shopping-cart mr-2"></i>Acheter des produits
+                </a>
+                <a href="#mechanical" class="bg-blue-800 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-900 transition transform hover:scale-105">
+                    <i class="fas fa-tools mr-2"></i>Services mécaniques
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKM Wash Cars Section -->
+    <section id="car-wash" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-blue-900 mb-4">SKM Wash Cars</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">Lavage auto premium pour une voiture comme neuve</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service Card 1 -->
+                <div class="service-card bg-white rounded-xl shadow-lg overflow-hidden transition duration-300">
+                    <div class="h-48 bg-blue-600 flex items-center justify-center text-white text-4xl">
+                        <i class="fas fa-car-side"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-blue-900 mb-2">Lavage Extérieur</h3>
+                        <p class="text-gray-600 mb-4">Nettoyage complet de l'extérieur de votre véhicule avec produits haute qualité.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-blue-900">25€</span>
+                            <button class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">Réserver</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Service Card 2 -->
+                <div class="service-card bg-white rounded-xl shadow-lg overflow-hidden transition duration-300">
+                    <div class="h-48 bg-blue-700 flex items-center justify-center text-white text-4xl">
+                        <i class="fas fa-spray-can"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-blue-900 mb-2">Lavage Intérieur</h3>
+                        <p class="text-gray-600 mb-4">Nettoyage complet de l'intérieur avec aspiration, shampooing et nettoyage des surfaces.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-blue-900">35€</span>
+                            <button class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">Réserver</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Service Card 3 -->
+                <div class="service-card bg-white rounded-xl shadow-lg overflow-hidden transition duration-300">
+                    <div class="h-48 bg-blue-800 flex items-center justify-center text-white text-4xl">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-blue-900 mb-2">Lavage Complet + Polissage</h3>
+                        <p class="text-gray-600 mb-4">Service premium incluant lavage intérieur/extérieur + polissage de la carrosserie.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-blue-900">75€</span>
+                            <button class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">Réserver</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Gallery Section -->
+            <div class="mt-16">
+                <h3 class="text-2xl font-bold text-center text-blue-900 mb-8">Galerie Avant/Après</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="relative h-64 rounded-xl overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Before wash" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+                            <span class="text-white font-bold text-xl">Avant</span>
+                        </div>
+                    </div>
+                    <div class="relative h-64 rounded-xl overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="After wash" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+                            <span class="text-white font-bold text-xl">Après</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shop Section -->
+    <section id="shop" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-blue-900 mb-4">Magasin Auto</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">Produits et accessoires de qualité pour votre véhicule</p>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Product 1 -->
+                <div class="product-card bg-white rounded-lg shadow-md overflow-hidden transition duration-300">
+                    <div class="h-48 bg-gray-100 flex items-center justify-center p-4">
+                        <img src="https://m.media-amazon.com/images/I/61CjYIs9VxL._AC_SL1500_.jpg" alt="Shampooing auto" class="h-full object-contain">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-1">Shampooing Auto Professionnel</h3>
+                        <p class="text-gray-600 text-sm mb-3">5L - pH neutre - Pour tous types de carrosseries</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xl font-bold text-blue-900">24,99€</span>
+                            <button class="bg-blue-600 text-white px-3 py-1 rounded hover:bg-blue-700 transition">Ajouter</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 2 -->
+                <div class="product-card bg-white rounded-lg shadow-md overflow-hidden transition duration-300">
+                    <div class="h-48 bg-gray-100 flex items-center justify-center p-4">
+                        <img src="https://m.media-amazon.com/images/I/71y+5qA5UIL._AC_SL1500_.jpg" alt="Cire auto" class="h-full object-contain">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-1">Cire de Protection Haute Brillance</h3>
+                        <p class="text-gray-600 text-sm mb-3">500ml - Protection longue durée - Effet miroir</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xl font-bold text-blue-900">19,99€</span>
+                            <button class="bg-blue-600 text-white px-3 py-1 rounded hover:bg-blue-700 transition">Ajouter</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 3 -->
+                <div class="product-card bg-white rounded-lg shadow-md overflow-hidden transition duration-300">
+                    <div class="h-48 bg-gray-100 flex items-center justify-center p-4">
+                        <img src="https://m.media-amazon.com/images/I/71FJ7QeJw9L._AC_SL1500_.jpg" alt="Polish" class="h-full object-contain">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-1">Polish Rénovateur Carrosserie</h3>
+                        <p class="text-gray-600 text-sm mb-3">500ml - Élimine les micro-rayures - Restaure la peinture</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xl font-bold text-blue-900">29,99€</span>
+                            <button class="bg-blue-600 text-white px-3 py-1 rounded hover:bg-blue-700 transition">Ajouter</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 4 -->
+                <div class="product-card bg-white rounded-lg shadow-md overflow-hidden transition duration-300">
+                    <div class="h-48 bg-gray-100 flex items-center justify-center p-4">
+                        <img src="https://m.media-amazon.com/images/I/81qYpf1Sm2L._AC_SL1500_.jpg" alt="Tapis auto" class="h-full object-contain">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-1">Tapis de Sol Universel</h3>
+                        <p class="text-gray-600 text-sm mb-3">Noir - Caoutchouc résistant - Adaptable</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xl font-bold text-blue-900">34,99€</span>
+                            <button class="bg-blue-600 text-white px-3 py-1 rounded hover:bg-blue-700 transition">Ajouter</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="#" class="inline-block bg-blue-900 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-800 transition">
+                    Voir tous les produits <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mechanical Services Section -->
+    <section id="mechanical" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-blue-900 mb-4">Services Mécaniques</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">Des professionnels pour l'entretien et la réparation de votre véhicule</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Services List -->
+                <div>
+                    <h3 class="text-2xl font-bold text-blue-800 mb-6">Nos Services</h3>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <div class="bg-blue-100 p-3 rounded-full mr-4">
+                                <i class="fas fa-oil-can text-blue-700"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg">Vidange et Filtres</h4>
+                                <p class="text-gray-600">Remplacement d'huile moteur et des filtres (huile, air, habitacle)</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-blue-100 p-3 rounded-full mr-4">
+                                <i class="fas fa-tachometer-alt text-blue-700"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg">Diagnostic Électronique</h4>
+                                <p class="text-gray-600">Lecture et interprétation des codes défaut, vérification des calculateurs</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-blue-100 p-3 rounded-full mr-4">
+                                <i class="fas fa-car-crash text-blue-700"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg">Système de Freinage</h4>
+                                <p class="text-gray-600">Remplacement plaquettes, disques, liquide de frein, réglage frein à main</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-blue-100 p-3 rounded-full mr-4">
+                                <i class="fas fa-tire text-blue-700"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg">Pneus et Géométrie</h4>
+                                <p class="text-gray-600">Montage/équilibrage, parallélisme, géométrie des trains roulants</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Parts List -->
+                <div>
+                    <h3 class="text-2xl font-bold text-blue-800 mb-6">Pièces Disponibles</h3>
+                    
+                    <div class="bg-blue-50 rounded-lg p-6">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="bg-white p-4 rounded-lg shadow-sm">
+                                <h4 class="font-bold">Pièces Moteur</h4>
+                                <ul class="mt-2 text-sm text-gray-600">
+                                    <li class="mb-1">- Bougies</li>
+                                    <li class="mb-1">- Courroies</li>
+                                    <li class="mb-1">- Filtres</li>
+                                    <li>- Pompe à eau</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="bg-white p-4 rounded-lg shadow-sm">
+                                <h4 class="font-bold">Freinage</h4>
+                                <ul class="mt-2 text-sm text-gray-600">
+                                    <li class="mb-1">- Plaquettes</li>
+                                    <li class="mb-1">- Disques</li>
+                                    <li class="mb-1">- Étriers</li>
+                                    <li>- Flexibles</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="bg-white p-4 rounded-lg shadow-sm">
+                                <h4 class="font-bold">Suspension</h4>
+                                <ul class="mt-2 text-sm text-gray-600">
+                                    <li class="mb-1">- Amortisseurs</li>
+                                    <li class="mb-1">- Rotules</li>
+                                    <li class="mb-1">- Biellettes</li>
+                                    <li>- Triangles</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="bg-white p-4 rounded-lg shadow-sm">
+                                <h4 class="font-bold">Échappement</h4>
+                                <ul class="mt-2 text-sm text-gray-600">
+                                    <li class="mb-1">- Pots catalytiques</li>
+                                    <li class="mb-1">- Silencieux</li>
+                                    <li class="mb-1">- Flexibles</li>
+                                    <li>- Collecteurs</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6 text-center">
+                            <button class="bg-blue-700 text-white px-6 py-2 rounded-lg hover:bg-blue-800 transition">
+                                Demander un devis
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Car Import Section -->
+    <section id="import" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-blue-900 mb-4">Agence d'Importation de Voitures</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">Nous trouvons le véhicule de vos rêves à l'étranger</p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto bg-white rounded-xl shadow-lg overflow-hidden">
+                <div class="md:flex">
+                    <div class="md:w-1/2 bg-blue-900 text-white p-8 flex flex-col justify-center">
+                        <h3 class="text-2xl font-bold mb-4">Comment ça marche ?</h3>
+                        <ul class="space-y-4">
+                            <li class="flex items-start">
+                                <div class="bg-blue-700 p-2 rounded-full mr-3">
+                                    <i class="fas fa-search"></i>
+                                </div>
+                                <span>Nous recherchons votre véhicule selon vos critères</span>
+                            </li>
+                            <li class="flex items-start">
+                                <div class="bg-blue-700 p-2 rounded-full mr-3">
+                                    <i class="fas fa-handshake"></i>
+                                </div>
+                                <span>Négociation avec le vendeur et vérification du véhicule</span>
+                            </li>
+                            <li class="flex items-start">
+                                <div class="bg-blue-700 p-2 rounded-full mr-3">
+                                    <i class="fas fa-ship"></i>
+                                </div>
+                                <span>Organisation du transport et des formalités douanières</span>
+                            </li>
+                            <li class="flex items-start">
+                                <div class="bg-blue-700 p-2 rounded-full mr-3">
+                                    <i class="fas fa-car"></i>
+                                </div>
+                                <span>Livraison et mise en circulation en France</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="md:w-1/2 p-8">
+                        <h3 class="text-2xl font-bold text-blue-900 mb-6">Demande d'Importation</h3>
+                        <form id="import-form" class="space-y-4">
+                            <div>
+                                <label for="name" class="block text-gray-700 mb-1">Nom complet</label>
+                                <input type="text" id="name" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            
+                            <div>
+                                <label for="email" class="block text-gray-700 mb-1">Email</label>
+                                <input type="email" id="email" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            
+                            <div>
+                                <label for="phone" class="block text-gray-700 mb-1">Téléphone</label>
+                                <input type="tel" id="phone" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            
+                            <div>
+                                <label for="car-type" class="block text-gray-700 mb-1">Type de véhicule recherché</label>
+                                <select id="car-type" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    <option value="">-- Sélectionnez --</option>
+                                    <option value="berline">Berline</option>
+                                    <option value="suv">SUV/4x4</option>
+                                    <option value="break">Break</option>
+                                    <option value="coupe">Coupé</option>
+                                    <option value="cabriolet">Cabriolet</option>
+                                    <option value="sportive">Voiture de sport</option>
+                                </select>
+                            </div>
+                            
+                            <div>
+                                <label for="budget" class="block text-gray-700 mb-1">Budget (€)</label>
+                                <input type="text" id="budget" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            
+                            <div>
+                                <label for="notes" class="block text-gray-700 mb-1">Informations supplémentaires</label>
+                                <textarea id="notes" rows="3" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                            </div>
+                            
+                            <button type="submit" class="w-full bg-blue-700 text-white py-3 rounded-lg hover:bg-blue-800 transition font-semibold">
+                                Envoyer la demande
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-blue-900 mb-4">Témoignages Clients</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">Ce que nos clients disent de nos services</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="testimonial-card bg-gray-50 rounded-lg p-6 shadow-sm transition duration-300">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full overflow-hidden mr-4">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Client" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="font-bold">Jean Dupont</h4>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"Service de lavage exceptionnel ! Ma voiture n'a jamais été aussi propre. L'équipe est professionnelle et très attentionnée. Je recommande vivement SKM Wash Cars."</p>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="testimonial-card bg-gray-50 rounded-lg p-6 shadow-sm transition duration-300">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full overflow-hidden mr-4">
+                            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Client" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="font-bold">Marie Lambert</h4>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"J'ai acheté plusieurs produits d'entretien dans leur magasin et je suis très satisfaite de la qualité. Les conseils du personnel m'ont été très utiles pour entretenir ma voiture moi-même."</p>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="testimonial-card bg-gray-50 rounded-lg p-6 shadow-sm transition duration-300">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full overflow-hidden mr-4">
+                            <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="Client" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="font-bold">Thomas Martin</h4>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"OZIAS CARS a importé pour moi une voiture d'Allemagne. Le processus a été transparent et sans surprise. J'ai économisé près de 20% par rapport au prix français pour le même modèle."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 bg-blue-900 text-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">À Propos de Nous</h2>
+                <p class="text-xl max-w-2xl mx-auto">Notre histoire, notre mission et nos valeurs</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h3 class="text-2xl font-bold mb-4">Notre Histoire</h3>
+                    <p class="mb-4">Tout a commencé en 2015 avec SKM Wash Cars, un petit centre de lavage auto qui s'est rapidement fait connaître pour la qualité de ses prestations et le souci du détail.</p>
+                    <p class="mb-4">Face à la demande croissante de nos clients, nous avons élargi nos services pour créer OZIAS CARS SERVICES, une entreprise complète dédiée à l'automobile.</p>
+                    <p>Aujourd'hui, nous proposons une gamme complète de services pour répondre à tous les besoins des automobilistes exigeants.</p>
+                </div>
+                
+                <div class="bg-white bg-opacity-10 p-8 rounded-xl">
+                    <div class="mb-8">
+                        <h3 class="text-2xl font-bold mb-4">Notre Mission</h3>
+                        <p>Offrir des services automobiles de qualité supérieure, en combinant expertise technique, produits haut de gamme et un service client exceptionnel.</p>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-2xl font-bold mb-4">Nos Valeurs</h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle mr-2 mt-1 text-blue-300"></i>
+                                <span>Qualité et professionnalisme dans chaque prestation</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle mr-2 mt-1 text-blue-300"></i>
+                                <span>Transparence et honnêteté avec nos clients</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle mr-2 mt-1 text-blue-300"></i>
+                                <span>Innovation constante pour améliorer nos services</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle mr-2 mt-1 text-blue-300"></i>
+                                <span>Respect de l'environnement dans nos processus</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-blue-900 mb-4">Contactez-Nous</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">Nous sommes à votre disposition pour répondre à toutes vos questions</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <!-- Contact Info -->
+                <div>
+                    <div class="bg-white rounded-xl shadow-md p-8 h-full">
+                        <h3 class="text-2xl font-bold text-blue-900 mb-6">Coordonnées</h3>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <div class="bg-blue-100 p-3 rounded-full mr-4">
+                                    <i class="fas fa-map-marker-alt text-blue-700"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg">Adresse</h4>
+                                    <p class="text-gray-600">123 Avenue des Automobiles<br>75000 Paris, France</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="bg-blue-100 p-3 rounded-full mr-4">
+                                    <i class="fas fa-phone-alt text-blue-700"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg">Téléphone</h4>
+                                    <p class="text-gray-600">+254 105 152 874</p>
+                                    <p class="text-gray-600">+254 768 952 583 (WhatsApp)</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="bg-blue-100 p-3 rounded-full mr-4">
+                                    <i class="fas fa-envelope text-blue-700"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg">Email</h4>
+                                    <p class="text-gray-600">contact@oziascars.com</p>
+                                    <p class="text-gray-600">lavage@skmwash.com</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="bg-blue-100 p-3 rounded-full mr-4">
+                                    <i class="fas fa-clock text-blue-700"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg">Horaires</h4>
+                                    <p class="text-gray-600">Lundi - Vendredi: 8h - 19h</p>
+                                    <p class="text-gray-600">Samedi: 9h - 18h</p>
+                                    <p class="text-gray-600">Dimanche: Fermé</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8">
+                            <h4 class="font-bold text-lg mb-4">Suivez-nous</h4>
+                            <div class="flex space-x-4">
+                                <a href="#" class="bg-blue-100 text-blue-700 p-3 rounded-full hover:bg-blue-200 transition">
+                                    <i class="fab fa-facebook-f"></i>
+                                </a>
+                                <a href="#" class="bg-blue-100 text-blue-700 p-3 rounded-full hover:bg-blue-200 transition">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+                                <a href="#" class="bg-blue-100 text-blue-700 p-3 rounded-full hover:bg-blue-200 transition">
+                                    <i class="fab fa-twitter"></i>
+                                </a>
+                                <a href="#" class="bg-blue-100 text-blue-700 p-3 rounded-full hover:bg-blue-200 transition">
+                                    <i class="fab fa-linkedin-in"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Contact Form & Map -->
+                <div class="space-y-8">
+                    <div class="bg-white rounded-xl shadow-md p-8">
+                        <h3 class="text-2xl font-bold text-blue-900 mb-6">Envoyez-nous un message</h3>
+                        <form id="contact-form" class="space-y-4">
+                            <div>
+                                <label for="contact-name" class="block text-gray-700 mb-1">Nom complet</label>
+                                <input type="text" id="contact-name" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            
+                            <div>
+                                <label for="contact-email" class="block text-gray-700 mb-1">Email</label>
+                                <input type="email" id="contact-email" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            
+                            <div>
+                                <label for="contact-phone" class="block text-gray-700 mb-1">Téléphone (optionnel)</label>
+                                <input type="tel" id="contact-phone" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            
+                            <div>
+                                <label for="contact-subject" class="block text-gray-700 mb-1">Sujet</label>
+                                <select id="contact-subject" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    <option value="">-- Sélectionnez --</option>
+                                    <option value="wash">Demande de lavage auto</option>
+                                    <option value="mechanical">Demande de service mécanique</option>
+                                    <option value="products">Question sur les produits</option>
+                                    <option value="import">Demande d'importation</option>
+                                    <option value="other">Autre</option>
+                                </select>
+                            </div>
+                            
+                            <div>
+                                <label for="contact-message" class="block text-gray-700 mb-1">Message</label>
+                                <textarea id="contact-message" rows="4" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                            </div>
+                            
+                            <button type="submit" class="w-full bg-blue-700 text-white py-3 rounded-lg hover:bg-blue-800 transition font-semibold">
+                                Envoyer le message
+                            </button>
+                        </form>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2624.9916256937595!2d2.292292615509614!3d48.85837007928746!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47e66e2964e34e2d%3A0x8ddca9ee380ef7e0!2sTour%20Eiffel!5e0!3m2!1sfr!2sfr!4v1623251234567!5m2!1sfr!2sfr" width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+77
+    <!-- Footer -->
+    <footer class="bg-blue-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <div class="bg-white p-2 rounded-lg mr-2">
+                            <div class="w-8 h-8 bg-blue-600 flex items-center justify-center text-white font-bold">OCS</div>
+                        </div>
+                        <span class="font-bold">OZIAS CARS SERVICES</span>
+                    </div>
+                    <p class="text-blue-200">Tout pour votre voiture au même endroit. Professionnalisme, qualité et satisfaction client depuis 2015.</p>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Liens Rapides</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-blue-200 hover:text-white transition">Accueil</a></li>
+                        <li><a href="#car-wash" class="text-blue-200 hover:text-white transition">SKM Wash Cars</a></li>
+                        <li><a href="#shop" class="text-blue-200 hover:text-white transition">Magasin Auto</a></li>
+                        <li><a href="#mechanical" class="text-blue-200 hover:text-white transition">Services Mécaniques</a></li>
+                        <li><a href="#import" class="text-blue-200 hover:text-white transition">Importation de Voitures</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Services</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-blue-200 hover:text-white transition">Lavage Auto</a></li>
+                        <li><a href="#" class="text-blue-200 hover:text-white transition">Entretien Mécanique</a></li>
+                        <li><a href="#" class="text-blue-200 hover:text-white transition">Vente de Produits</a></li>
+                        <li><a href="#" class="text-blue-200 hover:text-white transition">Importation Véhicules</a></li>
+                        <li><a href="#" class="text-blue-200 hover:text-white transition">Service à Domicile</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Newsletter</h4>
+                    <p class="text-blue-200 mb-4">Abonnez-vous pour recevoir nos offres spéciales et actualités.</p>
+                    <form class="flex">
+                        <input type="email" placeholder="Votre email" class="px-4 py-2 rounded-l-lg focus:outline-none text-gray-800 w-full">
+                        <button type="submit" class="bg-blue-600 px-4 py-2 rounded-r-lg hover:bg-blue-700 transition">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="border-t border-blue-800 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-blue-200">© 2023 OZIAS CARS SERVICES. Tous droits réservés.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="text-blue-200 hover:text-white transition">Mentions légales</a>
+                    <a href="#" class="text-blue-200 hover:text-white transition">Politique de confidentialité</a>
+                    <a href="#" class="text-blue-200 hover:text-white transition">Conditions générales</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('open');
+            const icon = mobileMenuButton.querySelector('i');
+            if (mobileMenu.classList.contains('open')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+        
+        // Navbar Scroll Effect
+        const navbar = document.querySelector('.navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+        
+        // Smooth Scrolling for Anchor Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    // Close mobile menu if open
+                    if (mobileMenu.classList.contains('open')) {
+                        mobileMenu.classList.remove('open');
+                        const icon = mobileMenuButton.querySelector('i');
+                        icon.classList.remove('fa-times');
+                        icon.classList.add('fa-bars');
+                    }
+                    
+                    // Scroll to target
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Form Submissions
+        document.getElementById('import-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Merci pour votre demande d\'importation. Nous vous contacterons sous peu.');
+            this.reset();
+        });
+        
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Merci pour votre message. Nous vous répondrons dans les plus brefs délais.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
